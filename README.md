@@ -1,38 +1,70 @@
-# OpsPilot Automations — Website
+# OpsPilot Automations — Next.js Website
 
-A frontend-first Next.js website for OpsPilot Automations. It includes responsive layouts, motion effects, interactive service cards, FAQ accordion, pricing sections and an enquiry form UI.
+A responsive Next.js website for OpsPilot Automations, with motion effects, service and pricing sections, FAQs, and a working server-side enquiry form.
 
 ## Requirements
 - Node.js 20.9 or later (Node 22 is suitable)
 - npm
 
 ## Run locally
-1. Extract the ZIP.
-2. Open a terminal inside the extracted `opspilot-automations` folder.
-3. Run:
+1. Extract the ZIP and open a terminal in the project folder.
+2. Install dependencies:
 
 ```bash
 npm install
+```
+
+3. Configure the enquiry form (see below), then start the site:
+
+```bash
 npm run dev
 ```
 
 4. Open http://localhost:3000
 
-## Before publishing
-Search the project for `YOUR_EMAIL_HERE@example.com` and replace it with the business email address you want customers to contact.
+## Configure enquiry emails (required)
+The contact form sends submissions through Web3Forms. The access key is read only by the Next.js server and is not exposed in browser code.
 
-The enquiry form currently prepares an email using the visitor's default email application (`mailto:`). It does **not** store or transmit enquiry data to a server. Backend, database, admin dashboard and secure form submission are intentionally not included in this first phase.
+1. Open https://web3forms.com/.
+2. Enter the business inbox where you want to receive enquiries and create a free access key. Complete any email verification Web3Forms requests.
+3. In the project root, create a file named `.env.local`.
+4. Add this line, replacing the example value with your real key:
+
+```env
+WEB3FORMS_ACCESS_KEY=your_real_access_key_here
+```
+
+5. Restart the development server after changing `.env.local`.
+6. Submit a test enquiry and confirm that the message arrives in the inbox used to create the key.
+
+**Important:** Never commit `.env.local` to GitHub or paste your access key into public code. `.env.local` is excluded by `.gitignore`. The `.env.example` file is only a template and does not contain a working key.
+
+## Contact form behaviour
+- Validates required fields in the browser and again on the server.
+- Uses a hidden honeypot field as a basic spam deterrent.
+- Sends the enquiry to Web3Forms from the server-side API route at `/api/contact`.
+- Shows sending, success and failure states.
+- Does not store enquiries in a database. Web3Forms processes the submission and delivers the email according to its service and privacy terms.
 
 ## Build check
 ```bash
 npm run build
 ```
 
-## Deploy
-This is a Next.js project. Import the project folder/repository into a hosting provider that supports Next.js, such as Vercel. Use the default Next.js build settings. Check the provider's current plan terms before using it for a commercial business website; free-tier commercial-use rules and limits can change.
+## Deploy to Vercel
+1. Push the project to your Git repository or import the project folder into Vercel.
+2. In Vercel, open **Project → Settings → Environment Variables**.
+3. Add `WEB3FORMS_ACCESS_KEY` with your real Web3Forms key for Production (and Preview if you want to test preview deployments).
+4. Redeploy after adding or changing the environment variable.
+5. Test the live contact form and confirm the email arrives.
 
-## Important launch notes
-- Package prices are indicative starting prices and should be reviewed before accepting paid work.
-- Demo workflow visuals are illustrative concepts, not client case studies or performance claims.
-- No testimonials, client logos, certifications or guaranteed savings are claimed.
-- Add your verified business email and any legally required business details before launch.
+Do not add the secret key to source code, `NEXT_PUBLIC_` variables, screenshots or public messages. Review the current terms and privacy policies of your hosting and form providers before commercial use.
+
+## Launch checklist
+- [ ] Create and verify the Web3Forms access key.
+- [ ] Add `WEB3FORMS_ACCESS_KEY` to `.env.local` and Vercel environment variables.
+- [ ] Test a real enquiry end-to-end.
+- [ ] Add your business contact details and any legally required business/privacy information.
+- [ ] Review indicative package prices and project scope before accepting paid work.
+
+Demo workflow visuals are illustrative concepts, not client case studies or performance claims. No testimonials, client logos, certifications or guaranteed savings are claimed.

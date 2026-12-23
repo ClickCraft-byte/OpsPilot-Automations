@@ -56,15 +56,28 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [form, setForm] = useState({ name: "", email: "", business: "", need: "" });
-  const [sent, setSent] = useState(false);
+  const [submission, setSubmission] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [website, setWebsite] = useState("");
   const [activeService, setActiveService] = useState(0);
 
-  const submitEnquiry = (e: React.FormEvent) => {
+  const submitEnquiry = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Automation enquiry from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nBusiness: ${form.business}\nWhat I want to automate: ${form.need}\n\nPlease contact me to discuss this project.`);
-    window.location.href = `mailto:YOUR_EMAIL_HERE@example.com?subject=${subject}&body=${body}`;
-    setSent(true);
+    if (submission === "sending") return;
+    setSubmission("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, website }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Submission failed");
+      setSubmission("success");
+      setForm({ name: "", email: "", business: "", need: "" });
+      setWebsite("");
+    } catch {
+      setSubmission("error");
+    }
   };
 
   const closeMenu = () => setMenuOpen(false);
@@ -135,7 +148,7 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="faq"><Reveal><div className="section-heading faq-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> GOOD QUESTIONS</div><h2>Before we <span className="muted-gradient">get started.</span></h2></div><p className="section-intro">A few things you might want to know before bringing automation into your business.</p></div></Reveal><div className="faq-list">{faqs.map(([q, a], i) => <div className={`faq-item ${faqOpen === i ? "faq-open" : ""}`} key={q}><button onClick={() => setFaqOpen(faqOpen === i ? null : i)}><span><i>0{i + 1}</i>{q}</span><ChevronDown size={19}/></button><AnimatePresence initial={false}>{faqOpen === i && <motion.div className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: .28 }}><p>{a}</p></motion.div>}</AnimatePresence></div>)}</div></section>
 
-      <section className="contact-section" id="contact"><div className="section-shell section-pad contact-grid"><Reveal><div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line"/> LET'S MAKE WORK FLOW</div><h2>What's taking<br/>too much <span className="gradient-text">of your time?</span></h2><p>Tell us a little about your process. We'll take a look and discuss whether automation is a good fit.</p><div className="contact-note"><span><MessageCircle size={18}/></span><div><b>No pressure. No complicated pitch.</b><small>Just a practical conversation about your workflow.</small></div></div><div className="contact-email"><Mail size={16}/><span>Prefer email?</span><a href="mailto:YOUR_EMAIL_HERE@example.com">YOUR_EMAIL_HERE@example.com</a></div></div></Reveal><Reveal delay={.1}><form className="contact-form" onSubmit={submitEnquiry}><div className="form-heading"><span>START A CONVERSATION</span><span className="form-step">01 / 01</span></div><h3>Tell us what you need.</h3><p>We'll use these details to understand your enquiry.</p><div className="form-row"><label>Your name<input required value={form.name} onChange={e => setForm({...form, name:e.target.value})} placeholder="e.g. Alex Sharma"/></label><label>Work email<input required type="email" value={form.email} onChange={e => setForm({...form, email:e.target.value})} placeholder="you@company.com"/></label></div><label>Business / company<input value={form.business} onChange={e => setForm({...form, business:e.target.value})} placeholder="Your business name"/></label><label>What would you like to automate?<textarea required rows={4} value={form.need} onChange={e => setForm({...form, need:e.target.value})} placeholder="Tell us about the repetitive task or process..."/></label><button className="button button-primary button-full" type="submit">Prepare enquiry email <ArrowRight size={16}/></button><small className="form-disclaimer"><ShieldCheck size={13}/> This form opens your email app. It does not save or send information to our servers.</small>{sent && <p className="form-success"><Check size={14}/> Your email app should open with the enquiry prepared. If it doesn't, email us directly.</p>}</form></Reveal></div></section>
+      <section className="contact-section" id="contact"><div className="section-shell section-pad contact-grid"><Reveal><div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line"/> LET'S MAKE WORK FLOW</div><h2>What's taking<br/>too much <span className="gradient-text">of your time?</span></h2><p>Tell us a little about your process. We'll take a look and discuss whether automation is a good fit.</p><div className="contact-note"><span><MessageCircle size={18}/></span><div><b>No pressure. No complicated pitch.</b><small>Just a practical conversation about your workflow.</small></div></div><div className="contact-email"><Mail size={16}/><span>Use the enquiry form and your message will be delivered to our configured business inbox.</span></div></div></Reveal><Reveal delay={.1}><form className="contact-form" onSubmit={submitEnquiry}><div className="form-heading"><span>START A CONVERSATION</span><span className="form-step">01 / 01</span></div><h3>Tell us what you need.</h3><p>Share a few details. Your enquiry will be sent securely to our configured business inbox.</p><div className="form-row"><label>Your name<input required maxLength={100} autoComplete="name" value={form.name} onChange={e => {setForm({...form, name:e.target.value}); setSubmission("idle");}} placeholder="e.g. Alex Sharma"/></label><label>Work email<input required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={e => {setForm({...form, email:e.target.value}); setSubmission("idle");}} placeholder="you@company.com"/></label></div><label>Business / company<input maxLength={140} autoComplete="organization" value={form.business} onChange={e => {setForm({...form, business:e.target.value}); setSubmission("idle");}} placeholder="Your business name"/></label><label>What would you like to automate?<textarea required minLength={10} maxLength={3000} rows={4} value={form.need} onChange={e => {setForm({...form, need:e.target.value}); setSubmission("idle");}} placeholder="Tell us about the repetitive task or process..."/></label><div className="website-field" aria-hidden="true"><label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)}/></label></div><button className="button button-primary button-full" type="submit" disabled={submission === "sending"}>{submission === "sending" ? "Sending enquiry…" : "Send enquiry"} <ArrowRight size={16}/></button><small className="form-disclaimer"><ShieldCheck size={13}/> Your details are used only to respond to this enquiry. They are not displayed publicly.</small>{submission === "success" && <p className="form-success" role="status"><Check size={14}/> Enquiry sent successfully. We'll be in touch.</p>}{submission === "error" && <p className="form-error" role="alert">We couldn't send your enquiry. Please try again in a moment.</p>}</form></Reveal></div></section>
 
       <footer className="footer"><div className="section-shell"><div className="footer-top"><div><Brand/><p>Your business. Running smarter.</p></div><div className="footer-links"><a href="#services">Services</a><a href="#process">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div><a href="#home" className="back-top">Back to top <ArrowUpRight size={15}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} OpsPilot Automations. All rights reserved.</span><span>Thoughtful systems. Better workdays.</span></div></div></footer>
     </main>
