@@ -68,3 +68,23 @@ Do not add the secret key to source code, `NEXT_PUBLIC_` variables, screenshots 
 - [ ] Review indicative package prices and project scope before accepting paid work.
 
 Demo workflow visuals are illustrative concepts, not client case studies or performance claims. No testimonials, client logos, certifications or guaranteed savings are claimed.
+
+## Lead Management interactive demo
+
+The Services card **Lead management** now opens an interactive, illustrative workflow demo. Visitors can edit sample lead details and run a four-stage simulation:
+
+1. Capture a new enquiry.
+2. Prepare a CRM record.
+3. Prepare a follow-up task.
+4. Prepare an internal team notification.
+
+This is a front-end simulation only. It does not connect to a live CRM, send emails, create tasks, or notify a real team. The other five service cards remain service descriptions for now; their individual demos will be built next.
+
+### Updating the existing GitHub repository
+
+1. Extract this ZIP on your computer.
+2. Open the extracted `opspilot-automations` folder.
+3. Upload/replace the contents of that folder in the **root** of your existing GitHub repository (do not upload the ZIP itself and do not create an extra nested project folder).
+4. Commit the changes. Vercel should redeploy from the connected repository.
+
+Keep your existing Vercel environment variable `WEB3FORMS_ACCESS_KEY` configured. Do not commit `.env.local` or the real access key to GitHub.

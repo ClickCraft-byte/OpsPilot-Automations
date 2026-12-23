@@ -59,6 +59,22 @@ export default function Home() {
   const [submission, setSubmission] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [website, setWebsite] = useState("");
   const [activeService, setActiveService] = useState(0);
+  const [leadDemoOpen, setLeadDemoOpen] = useState(false);
+  const [leadDemo, setLeadDemo] = useState({ name: "Aarav Mehta", email: "aarav@example.com", company: "Northstar Studio", source: "Website enquiry" });
+  const [demoStage, setDemoStage] = useState(-1);
+  const [demoRunning, setDemoRunning] = useState(false);
+
+  const runLeadDemo = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (demoRunning) return;
+    setDemoRunning(true);
+    setDemoStage(0);
+    for (let stage = 1; stage < 4; stage++) {
+      await new Promise(resolve => setTimeout(resolve, 850));
+      setDemoStage(stage);
+    }
+    setDemoRunning(false);
+  };
 
   const submitEnquiry = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -132,9 +148,41 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="services">
         <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first customer enquiry to the final invoice reminder, we help remove repetitive steps from the way your business runs.</p></div></Reveal>
-        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => setActiveService(i)}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
+        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { setLeadDemoOpen(true); setDemoStage(-1); } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
         <div className="services-foot"><span><Sparkles size={15}/> Have a different process in mind?</span><a href="#contact">Tell us what you want to improve <ArrowRight size={15}/></a></div>
       </section>
+
+      <AnimatePresence>
+        {leadDemoOpen && <motion.div className="demo-overlay" role="dialog" aria-modal="true" aria-labelledby="lead-demo-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) setLeadDemoOpen(false); }}>
+          <motion.div className="lead-demo-modal" initial={{ opacity: 0, y: 24, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={{ duration: .25 }}>
+            <div className="demo-modal-top"><div><span className="demo-kicker"><span/> INTERACTIVE WORKFLOW DEMO</span><h2 id="lead-demo-title">Lead Management Automation</h2><p>See how a new enquiry can move from capture to a notified sales team.</p></div><button className="demo-close" onClick={() => setLeadDemoOpen(false)} aria-label="Close demo"><X size={19}/></button></div>
+            <div className="demo-modal-grid">
+              <form className="demo-input-panel" onSubmit={runLeadDemo}>
+                <div className="demo-panel-heading"><span>01 / SAMPLE LEAD</span><span className="demo-label">EDIT THE DETAILS</span></div>
+                <label>Lead name<input required value={leadDemo.name} onChange={e => {setLeadDemo({...leadDemo,name:e.target.value});setDemoStage(-1);}} /></label>
+                <label>Email address<input required type="email" value={leadDemo.email} onChange={e => {setLeadDemo({...leadDemo,email:e.target.value});setDemoStage(-1);}} /></label>
+                <label>Company<input required value={leadDemo.company} onChange={e => {setLeadDemo({...leadDemo,company:e.target.value});setDemoStage(-1);}} /></label>
+                <label>Enquiry source<select value={leadDemo.source} onChange={e => {setLeadDemo({...leadDemo,source:e.target.value});setDemoStage(-1);}}><option>Website enquiry</option><option>Contact form</option><option>Referral</option><option>Social media</option></select></label>
+                <button className="button button-primary button-full demo-run" type="submit" disabled={demoRunning}>{demoRunning ? <><span className="demo-spinner"/> Running workflow…</> : <><Play size={15} fill="currentColor"/> {demoStage === 3 ? "Run demo again" : "Run automation demo"}</>}</button>
+                <small className="demo-disclaimer">Demo only — no real email, CRM record or notification is created.</small>
+              </form>
+              <div className="demo-flow-panel">
+                <div className="demo-panel-heading"><span>02 / AUTOMATION FLOW</span><span className={`demo-status ${demoStage === 3 ? "complete" : demoRunning ? "running" : ""}`}><i/>{demoStage === 3 ? "COMPLETED" : demoRunning ? "RUNNING" : "READY TO TEST"}</span></div>
+                <div className="demo-flow-list">
+                  {[
+                    {icon: Mail,title:"Capture new enquiry",detail:"Website form receives lead details",done:"Lead details captured"},
+                    {icon: Layers3,title:"Create or update CRM record",detail:"Save contact and source in your lead list",done:"CRM record prepared"},
+                    {icon: Zap,title:"Assign follow-up",detail:"Create a task for the sales owner",done:"Follow-up task created"},
+                    {icon: MessageCircle,title:"Notify your team",detail:"Send an internal lead alert",done:"Team notification prepared"}
+                  ].map((step, i) => { const StepIcon = step.icon; const complete = demoStage >= i; return <div className={`demo-flow-step ${complete ? "step-complete" : ""} ${demoStage === i && demoRunning ? "step-current" : ""}`} key={step.title}><div className="demo-step-icon"><StepIcon size={17}/></div><div className="demo-step-copy"><b>{step.title}</b><small>{complete ? step.done : step.detail}</small></div><span className="demo-step-state">{complete ? <Check size={14}/> : String(i + 1).padStart(2,"0")}</span></div>; })}
+                </div>
+                <div className="demo-result"><div className="demo-result-icon"><Check size={16}/></div><div><b>{demoStage === 3 ? "Workflow simulation complete" : "What this workflow achieves"}</b><p>{demoStage === 3 ? `${leadDemo.name} from ${leadDemo.company} has passed through all four demo stages.` : "A consistent process for capturing leads, organising follow-ups and alerting the right people."}</p></div></div>
+              </div>
+            </div>
+            <div className="demo-modal-footer"><span><ShieldCheck size={14}/> Illustrative simulation — not connected to live business tools.</span><a href="#contact" onClick={() => setLeadDemoOpen(false)}>Request this automation <ArrowRight size={14}/></a></div>
+          </motion.div>
+        </motion.div>}
+      </AnimatePresence>
 
       <section className="process-section" id="process"><div className="section-shell section-pad"><Reveal><div className="center-heading"><div className="eyebrow"><span className="eyebrow-line"/> A CLEAR, COLLABORATIVE PROCESS</div><h2>From messy process<br/>to <span className="gradient-text">smooth operation.</span></h2><p>No unnecessary complexity. Just a clear plan, thoughtful implementation and a proper handover.</p></div></Reveal><div className="process-grid">{steps.map((s, i) => <Reveal key={s[0]} delay={i * .1}><div className="process-card"><span className="process-number">{s[0]}</span><div className="process-line"><i/></div><h3>{s[1]}</h3><p>{s[2]}</p></div></Reveal>)}</div></div></section>
 
