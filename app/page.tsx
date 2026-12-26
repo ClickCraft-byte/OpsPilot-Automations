@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -5,10 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, X, Zap, Workflow,
   Users, BarChart3, CalendarClock, ReceiptText, Settings2, ShieldCheck,
-  Clock3, MessageCircle, Sparkles, Play, Mail, ChevronRight, Bot, Layers3
+  Clock3, MessageCircle, Sparkles, Play, Mail, ChevronRight, Bot, Layers3,
+  Headset
 } from "lucide-react";
 
 const LEADFLOW_URL = "https://opspilot-leadflow.vercel.app/";
+const SUPPORT_URL = "https://opspilot-support.vercel.app/";
 
 const services = [
   { icon: Users, number: "01", title: "Lead management", desc: "Capture enquiries, organise prospects, assign follow-ups and keep every opportunity moving.", tags: ["Lead capture", "CRM updates", "Follow-up alerts"] },
@@ -16,7 +19,8 @@ const services = [
   { icon: BarChart3, number: "03", title: "Business reporting", desc: "Bring scattered information together and deliver useful reports without spreadsheet busywork.", tags: ["Data sync", "Weekly reports", "KPI summaries"] },
   { icon: CalendarClock, number: "04", title: "Appointments & follow-ups", desc: "Reduce missed meetings with confirmations, reminders and thoughtful post-meeting actions.", tags: ["Booking alerts", "Reminders", "No-show follow-up"] },
   { icon: ReceiptText, number: "05", title: "Invoice reminders", desc: "Keep payment follow-ups consistent with scheduled reminders and clear internal visibility.", tags: ["Due-date alerts", "Reminder sequences", "Status tracking"] },
-  { icon: Settings2, number: "06", title: "Internal workflows", desc: "Connect the everyday tools your team uses and remove repetitive hand-offs between them.", tags: ["App integrations", "Approvals", "Team notifications"] }
+  { icon: Settings2, number: "06", title: "Internal workflows", desc: "Connect the everyday tools your team uses and remove repetitive hand-offs between them.", tags: ["App integrations", "Approvals", "Team notifications"] },
+  { icon: Headset, number: "07", title: "Customer support automation", desc: "Manage customer queries, support tickets and automated resolutions through one organised support system.", tags: ["Ticket management", "Shared inbox", "AI assistance"] }
 ];
 
 const steps = [
@@ -150,7 +154,7 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="services">
         <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first customer enquiry to the final invoice reminder, we help remove repetitive steps from the way your business runs.</p></div></Reveal>
-        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { window.location.href = LEADFLOW_URL; } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
+        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { window.location.href = LEADFLOW_URL; } else if (i === 6) { window.location.href = SUPPORT_URL; } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
         <div className="services-foot"><span><Sparkles size={15}/> Have a different process in mind?</span><a href="#contact">Tell us what you want to improve <ArrowRight size={15}/></a></div>
       </section>
 
