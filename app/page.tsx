@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, X, Zap, Workflow,
   Users, BarChart3, CalendarClock, ReceiptText, Settings2, ShieldCheck,
-  Clock3, MessageCircle, Sparkles, Play, Mail, ChevronRight, Bot, Layers3,
-  Database, GitBranch, Gauge, UserRoundCheck, ClipboardCheck, BellRing,
-  CalendarCheck, FileText, RefreshCw, CheckCircle2, AlertTriangle
+  Clock3, MessageCircle, Sparkles, Play, Mail, ChevronRight, Bot, Layers3
 } from "lucide-react";
+
+const LEADFLOW_URL = "https://opspilot-leadflow.vercel.app/";
 
 const services = [
   { icon: Users, number: "01", title: "Lead management", desc: "Capture enquiries, organise prospects, assign follow-ups and keep every opportunity moving.", tags: ["Lead capture", "CRM updates", "Follow-up alerts"] },
@@ -62,36 +62,17 @@ export default function Home() {
   const [website, setWebsite] = useState("");
   const [activeService, setActiveService] = useState(0);
   const [leadDemoOpen, setLeadDemoOpen] = useState(false);
-  const [leadDemo, setLeadDemo] = useState({ name: "Aarav Mehta", email: "aarav@example.com", company: "Northstar Studio", source: "Website enquiry", budget: "₹25,000–₹50,000", need: "Lead generation and CRM automation", urgency: "This week" });
+  const [leadDemo, setLeadDemo] = useState({ name: "Aarav Mehta", email: "aarav@example.com", company: "Northstar Studio", source: "Website enquiry" });
   const [demoStage, setDemoStage] = useState(-1);
   const [demoRunning, setDemoRunning] = useState(false);
-  const [demoRunId, setDemoRunId] = useState(0);
-
-  const leadScore = Math.min(100, 35 + (leadDemo.budget === "₹50,000+" ? 30 : leadDemo.budget === "₹25,000–₹50,000" ? 22 : leadDemo.budget === "₹10,000–₹25,000" ? 12 : 5) + (leadDemo.urgency === "Immediately" ? 20 : leadDemo.urgency === "This week" ? 14 : 5) + (leadDemo.source === "Referral" ? 15 : leadDemo.source === "Website enquiry" ? 10 : 4));
-  const leadPriority = leadScore >= 75 ? "HOT" : leadScore >= 55 ? "WARM" : "NURTURE";
-  const assignedOwner = leadScore >= 75 ? "Senior sales team" : leadScore >= 55 ? "Growth team" : "Nurture queue";
-  const responseSla = leadScore >= 75 ? "Within 15 minutes" : leadScore >= 55 ? "Within 2 business hours" : "Within 1 business day";
-  const automationSteps = [
-    { icon: Mail, title: "Capture incoming enquiry", detail: "Receive form submission and validate required fields", done: "Enquiry captured and required fields validated", system: "Website form" },
-    { icon: Database, title: "Normalise and enrich lead data", detail: "Clean contact details, standardise company and source fields", done: "Contact data cleaned and standardised", system: "Data processing" },
-    { icon: RefreshCw, title: "Check for duplicate contacts", detail: "Search the CRM using email and company identifiers", done: "Duplicate check completed; existing record safely handled", system: "CRM lookup" },
-    { icon: ClipboardCheck, title: "Qualify the opportunity", detail: "Evaluate budget, requirement and buying timeline", done: `Lead qualified as ${leadPriority.toLowerCase()} priority`, system: "Qualification rules" },
-    { icon: Gauge, title: "Calculate lead score", detail: "Apply scoring rules to urgency, budget and source", done: `Lead score calculated: ${leadScore}/100`, system: "Lead scoring" },
-    { icon: GitBranch, title: "Route to the right sales queue", detail: "Choose the owner based on score and qualification", done: `Routed to ${assignedOwner}`, system: "Conditional routing" },
-    { icon: UserRoundCheck, title: "Assign owner and response SLA", detail: "Set accountability and the expected first-response time", done: `${assignedOwner} assigned · ${responseSla}`, system: "Task management" },
-    { icon: CalendarCheck, title: "Schedule follow-up sequence", detail: "Prepare the next action and reminder based on lead priority", done: leadPriority === "HOT" ? "Immediate call task and same-day reminder prepared" : leadPriority === "WARM" ? "Personalised follow-up task and 2-day reminder prepared" : "Nurture email task and 5-day reminder prepared", system: "Follow-up scheduler" },
-    { icon: BellRing, title: "Notify the sales team", detail: "Prepare an internal alert with lead context and next action", done: "Team alert prepared with owner, score and SLA", system: "Team notifications" },
-    { icon: FileText, title: "Update pipeline and activity log", detail: "Prepare CRM stage, audit entry and reporting event", done: "Pipeline record and activity log prepared", system: "CRM + reporting" }
-  ];
 
   const runLeadDemo = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (demoRunning) return;
     setDemoRunning(true);
-    setDemoRunId(id => id + 1);
     setDemoStage(0);
-    for (let stage = 1; stage < automationSteps.length; stage++) {
-      await new Promise(resolve => setTimeout(resolve, 650));
+    for (let stage = 1; stage < 4; stage++) {
+      await new Promise(resolve => setTimeout(resolve, 850));
       setDemoStage(stage);
     }
     setDemoRunning(false);
@@ -169,43 +150,38 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="services">
         <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first customer enquiry to the final invoice reminder, we help remove repetitive steps from the way your business runs.</p></div></Reveal>
-        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { setLeadDemoOpen(true); setDemoStage(-1); } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
+        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { window.location.href = LEADFLOW_URL; } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
         <div className="services-foot"><span><Sparkles size={15}/> Have a different process in mind?</span><a href="#contact">Tell us what you want to improve <ArrowRight size={15}/></a></div>
       </section>
 
       <AnimatePresence>
         {leadDemoOpen && <motion.div className="demo-overlay" role="dialog" aria-modal="true" aria-labelledby="lead-demo-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) setLeadDemoOpen(false); }}>
-          <motion.div className="lead-demo-modal lead-demo-modal-pro" initial={{ opacity: 0, y: 24, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={{ duration: .25 }}>
-            <div className="demo-modal-top"><div><span className="demo-kicker"><span/> OPSPILOT LIVE SANDBOX · WORKFLOW 01</span><h2 id="lead-demo-title">Lead Management Automation</h2><p>A complete lead lifecycle: capture, qualify, score, route, follow up and report.</p></div><button className="demo-close" onClick={() => setLeadDemoOpen(false)} aria-label="Close demo"><X size={19}/></button></div>
-            <div className="demo-kpi-strip">
-              <div><small>LEAD SCORE</small><b>{demoStage >= 4 ? `${leadScore}/100` : "— / 100"}</b><span>{demoStage >= 4 ? leadPriority + " PRIORITY" : "Awaiting analysis"}</span></div>
-              <div><small>ASSIGNED QUEUE</small><b>{demoStage >= 5 ? assignedOwner : "Not assigned"}</b><span>Dynamic routing</span></div>
-              <div><small>RESPONSE SLA</small><b>{demoStage >= 6 ? responseSla : "Not set"}</b><span>Based on lead score</span></div>
-              <div><small>WORKFLOW STATUS</small><b>{demoStage === 9 ? "Completed" : demoRunning ? "Processing" : "Ready"}</b><span>Run #{demoRunId || "—"}</span></div>
-            </div>
-            <div className="demo-modal-grid demo-modal-grid-pro">
+          <motion.div className="lead-demo-modal" initial={{ opacity: 0, y: 24, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={{ duration: .25 }}>
+            <div className="demo-modal-top"><div><span className="demo-kicker"><span/> INTERACTIVE WORKFLOW DEMO</span><h2 id="lead-demo-title">Lead Management Automation</h2><p>See how a new enquiry can move from capture to a notified sales team.</p></div><button className="demo-close" onClick={() => setLeadDemoOpen(false)} aria-label="Close demo"><X size={19}/></button></div>
+            <div className="demo-modal-grid">
               <form className="demo-input-panel" onSubmit={runLeadDemo}>
-                <div className="demo-panel-heading"><span>01 / INCOMING LEAD</span><span className="demo-label">CONFIGURE TEST DATA</span></div>
-                <label>Lead name<input required maxLength={80} value={leadDemo.name} onChange={e => {setLeadDemo({...leadDemo,name:e.target.value});setDemoStage(-1);}} /></label>
-                <label>Work email<input required type="email" maxLength={120} value={leadDemo.email} onChange={e => {setLeadDemo({...leadDemo,email:e.target.value});setDemoStage(-1);}} /></label>
-                <label>Company<input required maxLength={100} value={leadDemo.company} onChange={e => {setLeadDemo({...leadDemo,company:e.target.value});setDemoStage(-1);}} /></label>
-                <label>Enquiry source<select value={leadDemo.source} onChange={e => {setLeadDemo({...leadDemo,source:e.target.value});setDemoStage(-1);}}><option>Website enquiry</option><option>Contact form</option><option>Referral</option><option>Social media</option><option>Partner network</option></select></label>
-                <label>Estimated project budget<select value={leadDemo.budget} onChange={e => {setLeadDemo({...leadDemo,budget:e.target.value});setDemoStage(-1);}}><option>Below ₹10,000</option><option>₹10,000–₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000+</option></select></label>
-                <label>Buying timeline<select value={leadDemo.urgency} onChange={e => {setLeadDemo({...leadDemo,urgency:e.target.value});setDemoStage(-1);}}><option>Immediately</option><option>This week</option><option>This month</option><option>Just researching</option></select></label>
-                <label>What do they need?<textarea rows={2} maxLength={240} value={leadDemo.need} onChange={e => {setLeadDemo({...leadDemo,need:e.target.value});setDemoStage(-1);}} /></label>
-                <button className="button button-primary button-full demo-run" type="submit" disabled={demoRunning}>{demoRunning ? <><span className="demo-spinner"/> Processing {Math.max(0,demoStage + 1)}/10…</> : <><Play size={15} fill="currentColor"/> {demoStage === 9 ? "Run workflow again" : "Run full automation"}</>}</button>
-                <small className="demo-disclaimer">Sandbox simulation only. No external CRM, email, task manager or notification service is contacted.</small>
+                <div className="demo-panel-heading"><span>01 / SAMPLE LEAD</span><span className="demo-label">EDIT THE DETAILS</span></div>
+                <label>Lead name<input required value={leadDemo.name} onChange={e => {setLeadDemo({...leadDemo,name:e.target.value});setDemoStage(-1);}} /></label>
+                <label>Email address<input required type="email" value={leadDemo.email} onChange={e => {setLeadDemo({...leadDemo,email:e.target.value});setDemoStage(-1);}} /></label>
+                <label>Company<input required value={leadDemo.company} onChange={e => {setLeadDemo({...leadDemo,company:e.target.value});setDemoStage(-1);}} /></label>
+                <label>Enquiry source<select value={leadDemo.source} onChange={e => {setLeadDemo({...leadDemo,source:e.target.value});setDemoStage(-1);}}><option>Website enquiry</option><option>Contact form</option><option>Referral</option><option>Social media</option></select></label>
+                <button className="button button-primary button-full demo-run" type="submit" disabled={demoRunning}>{demoRunning ? <><span className="demo-spinner"/> Running workflow…</> : <><Play size={15} fill="currentColor"/> {demoStage === 3 ? "Run demo again" : "Run automation demo"}</>}</button>
+                <small className="demo-disclaimer">Demo only — no real email, CRM record or notification is created.</small>
               </form>
-              <div className="demo-flow-panel demo-flow-panel-pro">
-                <div className="demo-panel-heading"><span>02 / AUTOMATION ENGINE</span><span className={`demo-status ${demoStage === 9 ? "complete" : demoRunning ? "running" : ""}`}><i/>{demoStage === 9 ? "ALL SYSTEMS COMPLETE" : demoRunning ? "WORKFLOW RUNNING" : "READY TO EXECUTE"}</span></div>
-                <div className="demo-progress-wrap"><div className="demo-progress-meta"><span>Execution progress</span><b>{demoStage < 0 ? "0%" : `${Math.round(((demoStage + 1) / 10) * 100)}%`}</b></div><div className="demo-progress-track"><i style={{width: `${demoStage < 0 ? 0 : ((demoStage + 1) / 10) * 100}%`}}/></div></div>
-                <div className="demo-flow-list demo-flow-list-pro">
-                  {automationSteps.map((step, i) => { const StepIcon = step.icon; const complete = demoStage >= i; return <div className={`demo-flow-step ${complete ? "step-complete" : ""} ${demoStage === i && demoRunning ? "step-current" : ""}`} key={step.title}><div className="demo-step-icon"><StepIcon size={16}/></div><div className="demo-step-copy"><b>{step.title}</b><small>{complete ? step.done : step.detail}</small><em>{step.system}</em></div><span className="demo-step-state">{complete ? <Check size={14}/> : String(i + 1).padStart(2,"0")}</span></div>; })}
+              <div className="demo-flow-panel">
+                <div className="demo-panel-heading"><span>02 / AUTOMATION FLOW</span><span className={`demo-status ${demoStage === 3 ? "complete" : demoRunning ? "running" : ""}`}><i/>{demoStage === 3 ? "COMPLETED" : demoRunning ? "RUNNING" : "READY TO TEST"}</span></div>
+                <div className="demo-flow-list">
+                  {[
+                    {icon: Mail,title:"Capture new enquiry",detail:"Website form receives lead details",done:"Lead details captured"},
+                    {icon: Layers3,title:"Create or update CRM record",detail:"Save contact and source in your lead list",done:"CRM record prepared"},
+                    {icon: Zap,title:"Assign follow-up",detail:"Create a task for the sales owner",done:"Follow-up task created"},
+                    {icon: MessageCircle,title:"Notify your team",detail:"Send an internal lead alert",done:"Team notification prepared"}
+                  ].map((step, i) => { const StepIcon = step.icon; const complete = demoStage >= i; return <div className={`demo-flow-step ${complete ? "step-complete" : ""} ${demoStage === i && demoRunning ? "step-current" : ""}`} key={step.title}><div className="demo-step-icon"><StepIcon size={17}/></div><div className="demo-step-copy"><b>{step.title}</b><small>{complete ? step.done : step.detail}</small></div><span className="demo-step-state">{complete ? <Check size={14}/> : String(i + 1).padStart(2,"0")}</span></div>; })}
                 </div>
-                <div className="demo-result demo-result-pro"><div className="demo-result-icon">{demoStage === 9 ? <CheckCircle2 size={17}/> : <AlertTriangle size={16}/>}</div><div><b>{demoStage === 9 ? "Lead successfully processed" : "Awaiting workflow execution"}</b><p>{demoStage === 9 ? `${leadDemo.name} at ${leadDemo.company} was scored ${leadScore}/100, routed to ${assignedOwner}, with a ${responseSla.toLowerCase()} response target.` : "Run the workflow to see qualification rules, priority scoring, ownership and follow-up logic in action."}</p></div></div>
+                <div className="demo-result"><div className="demo-result-icon"><Check size={16}/></div><div><b>{demoStage === 3 ? "Workflow simulation complete" : "What this workflow achieves"}</b><p>{demoStage === 3 ? `${leadDemo.name} from ${leadDemo.company} has passed through all four demo stages.` : "A consistent process for capturing leads, organising follow-ups and alerting the right people."}</p></div></div>
               </div>
             </div>
-            <div className="demo-modal-footer"><span><ShieldCheck size={14}/> Illustrative sandbox — all records and actions are simulated.</span><a href="#contact" onClick={() => setLeadDemoOpen(false)}>Build this for my business <ArrowRight size={14}/></a></div>
+            <div className="demo-modal-footer"><span><ShieldCheck size={14}/> Illustrative simulation — not connected to live business tools.</span><a href="#contact" onClick={() => setLeadDemoOpen(false)}>Request this automation <ArrowRight size={14}/></a></div>
           </motion.div>
         </motion.div>}
       </AnimatePresence>
