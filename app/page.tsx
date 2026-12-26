@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 
 const LEADFLOW_URL = "https://opspilot-leadflow.vercel.app/";
+const ONBOARDING_URL = "https://opspilot-onboarding-dq7w.vercel.app/";
 const SUPPORT_URL = "https://opspilot-support.vercel.app/";
 
 const services = [
@@ -154,7 +154,7 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="services">
         <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first customer enquiry to the final invoice reminder, we help remove repetitive steps from the way your business runs.</p></div></Reveal>
-        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { window.location.href = LEADFLOW_URL; } else if (i === 6) { window.location.href = SUPPORT_URL; } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
+        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { window.location.href = LEADFLOW_URL; } else if (i === 1) { window.location.href = ONBOARDING_URL; } else if (i === 6) { window.location.href = SUPPORT_URL; } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
         <div className="services-foot"><span><Sparkles size={15}/> Have a different process in mind?</span><a href="#contact">Tell us what you want to improve <ArrowRight size={15}/></a></div>
       </section>
 
