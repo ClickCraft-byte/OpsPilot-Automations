@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, X, Zap, Workflow,
   Users, BarChart3, CalendarClock, ReceiptText, Settings2, ShieldCheck,
   Clock3, MessageCircle, Sparkles, Play, Mail, ChevronRight, Bot, Layers3,
-  Headset
+  Headset, ClipboardCheck, FileSpreadsheet, TicketCheck, Database, GitBranch, Bell, FileText, CircleDollarSign, Search
 } from "lucide-react";
 
 const LEADFLOW_URL = "https://opspilot-leadflow.vercel.app/";
@@ -14,10 +14,17 @@ const ONBOARDING_URL = "https://opspilot-onboarding-dq7w.vercel.app/";
 const SUPPORT_URL = "https://opspilot-support.vercel.app/";
 
 const services = [
-  { icon: Users, number: "01", title: "Lead Management", desc: "Capture enquiries, organise prospects, assign follow-ups and keep every opportunity moving.", tags: ["Lead capture", "CRM updates", "Follow-up alerts"], href: LEADFLOW_URL },
-  { icon: Workflow, number: "02", title: "Client Onboarding", desc: "Turn a new client into a smooth welcome experience with forms, tasks, records and notifications.", tags: ["Welcome sequences", "Task creation", "Document flow"], href: ONBOARDING_URL },
-  { icon: Headset, number: "03", title: "Customer Support Automations", desc: "Organise customer conversations, support tickets and repeatable responses in one clearer support workflow.", tags: ["Ticket management", "Shared inbox", "AI assistance"], href: SUPPORT_URL },
-  { icon: BarChart3, number: "04", title: "Business Reporting", desc: "Bring business data together and turn scattered numbers into clear reports, KPIs and useful summaries.", tags: ["Data consolidation", "KPI dashboards", "Scheduled reports"], href: "#contact" }
+  { icon: Users, number: "01", title: "Lead Management", desc: "Capture every enquiry, organise prospects, assign ownership and trigger timely follow-ups from one connected pipeline.", tags: ["Lead capture", "Pipeline", "Follow-up"], url: LEADFLOW_URL },
+  { icon: ClipboardCheck, number: "02", title: "Client Onboarding", desc: "Turn a new client into a guided process with welcome steps, information collection, task creation and team updates.", tags: ["Welcome flow", "Forms", "Task routing"], url: ONBOARDING_URL },
+  { icon: Headset, number: "03", title: "Customer Support Automations", desc: "Bring customer conversations, ticket organisation, response workflows and team hand-offs into a clearer support operation.", tags: ["Ticket management", "Shared inbox", "AI assistance"], url: SUPPORT_URL },
+  { icon: BarChart3, number: "04", title: "Business Reporting", desc: "Bring business data together and turn scattered numbers into clear reports, KPIs and useful summaries.", tags: ["Data consolidation", "KPI dashboards", "Reports"], url: "#contact" }
+];
+
+const showcaseFlows = [
+  { label: "LEAD INTAKE", title: "Every enquiry gets a next step.", description: "A website enquiry is captured, checked, added to the pipeline and routed to the right person.", trigger: "New website enquiry", nodes: [["Validate lead details", "Check required fields"], ["Create CRM record", "Save source and contact"], ["Assign sales owner", "Route by service or region"], ["Create follow-up", "Notify the assigned owner"]], outputs: ["CRM updated", "Owner assigned", "Follow-up queued"] },
+  { label: "CLIENT ONBOARDING", title: "A signed client starts smoothly.", description: "A new client triggers a welcome sequence, collects key information and prepares the team to deliver.", trigger: "Client marked as won", nodes: [["Send welcome pack", "Share next steps"], ["Collect client details", "Form and documents"], ["Create project tasks", "Prepare delivery checklist"], ["Notify the team", "Share onboarding status"]], outputs: ["Welcome sent", "Details collected", "Tasks prepared"] },
+  { label: "CUSTOMER SUPPORT", title: "No customer request gets lost.", description: "Incoming support requests are organised, prioritised and sent to the right queue with clear ownership.", trigger: "New support request", nodes: [["Read incoming request", "Capture message and customer"], ["Categorise ticket", "Billing, access or general"], ["Set priority", "Flag urgent requests"], ["Route and notify", "Assign support owner"]], outputs: ["Ticket organised", "Priority set", "Team notified"] },
+  { label: "BUSINESS REPORTING", title: "Turn scattered data into decisions.", description: "Operational data is gathered, checked and shaped into a consistent management snapshot.", trigger: "Reporting schedule starts", nodes: [["Collect data sources", "Bring key numbers together"], ["Clean and organise", "Standardise reporting fields"], ["Calculate KPIs", "Prepare key indicators"], ["Build report summary", "Share a readable snapshot"]], outputs: ["Data consolidated", "KPIs prepared", "Report generated"] }
 ];
 
 const steps = [
@@ -107,7 +114,7 @@ export default function Home() {
       <header className="site-header">
         <div className="nav-wrap"><Brand/>
           <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-            {[["Services","#services"],["How it works","#process"],["Pricing","#pricing"],["About","#about"],["FAQs","#faq"]].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+            {[["Services","#services"],["Automation studio","#automation-studio"],["How it works","#process"],["Pricing","#pricing"],["About","#about"],["FAQs","#faq"]].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
             <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15}/></a>
           </nav>
           <a className="button button-nav" href="#contact">Let's talk <ArrowUpRight size={15}/></a>
@@ -121,7 +128,7 @@ export default function Home() {
             <motion.div className="eyebrow" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .15 }}><span className="eyebrow-line"/> WORK SMARTER. NOT HARDER.</motion.div>
             <motion.h1 initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .2 }}>Less busywork.<br/><span className="gradient-text">More business.</span></motion.h1>
             <motion.p className="hero-lead" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .35 }}>We connect the tools you already use and automate the repetitive work slowing your business down.</motion.p>
-            <motion.div className="hero-actions" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .48 }}><a className="button button-primary" href="#contact">Automate your workflow <ArrowRight size={17}/></a><a className="text-link" href="#services"><span className="play-icon"><Play size={12} fill="currentColor"/></span> Explore what we do</a></motion.div>
+            <motion.div className="hero-actions" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .48 }}><a className="button button-primary" href="#contact">Automate your workflow <ArrowRight size={17}/></a><a className="text-link" href="#automation-studio"><span className="play-icon"><Play size={12} fill="currentColor"/></span> Explore automation studio</a></motion.div>
             <motion.div className="hero-proof" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .7 }}><div className="proof-avatars"><span>◎</span><span>↗</span><span>✳</span></div><p><strong>Made for growing teams</strong><br/>Practical systems. Clear handovers.</p></motion.div>
           </div>
           <motion.div className="hero-visual" initial={{ opacity: 0, scale: .94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .9, delay: .25 }}>
@@ -150,9 +157,31 @@ export default function Home() {
       <section className="trust-strip"><div className="section-shell trust-inner"><span>GOOD AUTOMATION SHOULD FEEL SIMPLE.</span><p>Designed for agencies, consultants, service businesses and lean teams.</p></div></section>
 
       <section className="section-shell section-pad" id="services">
-        <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first enquiry to customer support and business insights, we build practical systems around the four areas that matter.</p></div></Reveal>
-        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); window.location.href = s.href; }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
+        <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From lead capture to client delivery, customer support and reporting, we connect the important parts of your business.</p></div></Reveal>
+        <div className="services-grid services-grid-four">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i < 3) window.location.href = s.url; else document.getElementById("contact")?.scrollIntoView({behavior:"smooth"}); }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
         <div className="services-foot"><span><Sparkles size={15}/> Have a different process in mind?</span><a href="#contact">Tell us what you want to improve <ArrowRight size={15}/></a></div>
+      </section>
+
+      <section className="automation-studio-section" id="automation-studio">
+        <div className="section-shell section-pad">
+          <Reveal><div className="section-heading studio-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> INSIDE THE AUTOMATION STUDIO</div><h2>See the work<br/><span className="gradient-text">happen automatically.</span></h2></div><p className="section-intro">Explore how the four OpsPilot systems connect triggers, decisions and actions. These are illustrative workflow previews, not live customer data.</p></div></Reveal>
+          <div className="studio-shell">
+            <div className="studio-sidebar"><div className="studio-sidebar-top"><span className="studio-app-icon"><Workflow size={17}/></span><div><b>OpsPilot Flow</b><small>WORKSPACE / AUTOMATIONS</small></div><span className="studio-live"><i/> DEMO</span></div><div className="studio-side-label">WORKFLOW LIBRARY</div>
+              {services.map((service, i) => { const Icon = service.icon; return <button key={service.number} className={`studio-nav-item ${activeService === i ? "selected" : ""}`} onClick={() => setActiveService(i)}><Icon size={16}/><span>{service.title}</span><small>{service.number}</small></button>; })}
+              <div className="studio-sidebar-bottom"><span className="studio-avatar">OP</span><div><b>OpsPilot workspace</b><small>Illustrative preview</small></div></div>
+            </div>
+            <div className="studio-main"><div className="studio-toolbar"><div><span>WORKFLOWS</span><ChevronRight size={13}/><b>{showcaseFlows[activeService].label}</b></div><span className="studio-draft"><i/> READY TO PREVIEW</span></div>
+              <div className="studio-title-row"><div><small>WORKFLOW OVERVIEW</small><h3>{showcaseFlows[activeService].title}</h3><p>{showcaseFlows[activeService].description}</p></div><span className="studio-version">v1.0 <Check size={12}/></span></div>
+              <div className="workflow-canvas"><div className="canvas-grid"/><div className="canvas-trigger"><span className="canvas-icon trigger-icon"><Zap size={16}/></span><div><small>TRIGGER / WHEN THIS HAPPENS</small><b>{showcaseFlows[activeService].trigger}</b></div><span className="canvas-port"/></div>
+                <div className="canvas-connector"><i/></div><div className="canvas-node-grid">{showcaseFlows[activeService].nodes.map((node, i) => <div className="canvas-node-wrap" key={node[0]}><div className={`canvas-node node-tone-${i}`}><span className="canvas-icon"><>{[<Database size={15}/>,<GitBranch size={15}/>,<Bell size={15}/>,<FileText size={15}/>][i]}</></span><div><small>STEP 0{i+1}</small><b>{node[0]}</b><p>{node[1]}</p></div><span className="canvas-node-check"><Check size={11}/></span></div>{i < 3 && <div className="canvas-connector short"><i/></div>}</div>)}</div>
+                <div className="canvas-end"><span className="canvas-end-icon"><Check size={14}/></span><div><small>WORKFLOW OUTPUT</small><b>Actions prepared successfully</b></div></div>
+              </div>
+              <div className="studio-bottom-row"><div className="studio-output-list"><small>EXPECTED OUTPUTS</small><div>{showcaseFlows[activeService].outputs.map((o,i)=><span key={o}><Check size={12}/>{o}</span>)}</div></div><div className="studio-actions"><button type="button" className="studio-simulate" onClick={() => { setActiveService(0); setLeadDemoOpen(true); }}><Play size={12} fill="currentColor"/> Run interactive demo</button><a href={activeService < 3 ? services[activeService].url : "#contact"} className="studio-open-link">{activeService < 3 ? "Open product" : "Discuss reporting"} <ArrowUpRight size={15}/></a></div></div>
+            </div>
+            <aside className="studio-inspector"><div className="inspector-head"><span>RUN INSPECTOR</span><span className="inspector-dots">•••</span></div><div className="inspector-status"><i/> Simulation ready</div><div className="inspector-metric"><small>WORKFLOW STEPS</small><b>04</b><span>Connected actions</span></div><div className="inspector-metric"><small>OUTPUTS</small><b>03</b><span>Prepared in this preview</span></div><div className="inspector-log"><small>ACTIVITY LOG</small>{["Trigger received","Conditions checked","Actions prepared","Workflow completed"].map((line,i)=><div key={line}><i className={i===3?"log-green":""}/><span>{line}</span><time>{`0${i+1}`}</time></div>)}</div><div className="inspector-note"><ShieldCheck size={15}/><p>Preview only. No external apps are connected and no records are changed.</p></div></aside>
+          </div>
+          <div className="studio-mobile-tabs">{services.map((service,i)=><button key={service.number} className={activeService===i?"selected":""} onClick={()=>setActiveService(i)}>{service.number}</button>)}</div>
+        </div>
       </section>
 
       <AnimatePresence>

@@ -69,15 +69,16 @@ Do not add the secret key to source code, `NEXT_PUBLIC_` variables, screenshots 
 
 Demo workflow visuals are illustrative concepts, not client case studies or performance claims. No testimonials, client logos, certifications or guaranteed savings are claimed.
 
-## Current service lineup
+## Lead Management interactive demo
 
-The parent website presents exactly four services:
-1. Lead Management — links to the deployed LeadFlow app.
-2. Client Onboarding — links to the deployed onboarding app.
-3. Customer Support Automations — links to the deployed Support app.
-4. Business Reporting — currently directs visitors to the contact form until its product URL is configured.
+The Services card **Lead management** now opens an interactive, illustrative workflow demo. Visitors can edit sample lead details and run a four-stage simulation:
 
-The workflow illustrations on the parent website are illustrative concepts, not live integrations or client case studies.
+1. Capture a new enquiry.
+2. Prepare a CRM record.
+3. Prepare a follow-up task.
+4. Prepare an internal team notification.
+
+This is a front-end simulation only. It does not connect to a live CRM, send emails, create tasks, or notify a real team. The other five service cards remain service descriptions for now; their individual demos will be built next.
 
 ### Updating the existing GitHub repository
 
