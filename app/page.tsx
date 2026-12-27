@@ -14,13 +14,10 @@ const ONBOARDING_URL = "https://opspilot-onboarding-dq7w.vercel.app/";
 const SUPPORT_URL = "https://opspilot-support.vercel.app/";
 
 const services = [
-  { icon: Users, number: "01", title: "Lead management", desc: "Capture enquiries, organise prospects, assign follow-ups and keep every opportunity moving.", tags: ["Lead capture", "CRM updates", "Follow-up alerts"] },
-  { icon: Workflow, number: "02", title: "Client onboarding", desc: "Turn a signed deal into a smooth welcome experience with forms, tasks and notifications.", tags: ["Welcome sequences", "Task creation", "Document flow"] },
-  { icon: BarChart3, number: "03", title: "Business reporting", desc: "Bring scattered information together and deliver useful reports without spreadsheet busywork.", tags: ["Data sync", "Weekly reports", "KPI summaries"] },
-  { icon: CalendarClock, number: "04", title: "Appointments & follow-ups", desc: "Reduce missed meetings with confirmations, reminders and thoughtful post-meeting actions.", tags: ["Booking alerts", "Reminders", "No-show follow-up"] },
-  { icon: ReceiptText, number: "05", title: "Invoice reminders", desc: "Keep payment follow-ups consistent with scheduled reminders and clear internal visibility.", tags: ["Due-date alerts", "Reminder sequences", "Status tracking"] },
-  { icon: Settings2, number: "06", title: "Internal workflows", desc: "Connect the everyday tools your team uses and remove repetitive hand-offs between them.", tags: ["App integrations", "Approvals", "Team notifications"] },
-  { icon: Headset, number: "07", title: "Customer support automation", desc: "Manage customer queries, support tickets and automated resolutions through one organised support system.", tags: ["Ticket management", "Shared inbox", "AI assistance"] }
+  { icon: Users, number: "01", title: "Lead Management", desc: "Capture enquiries, organise prospects, assign follow-ups and keep every opportunity moving.", tags: ["Lead capture", "CRM updates", "Follow-up alerts"], href: LEADFLOW_URL },
+  { icon: Workflow, number: "02", title: "Client Onboarding", desc: "Turn a new client into a smooth welcome experience with forms, tasks, records and notifications.", tags: ["Welcome sequences", "Task creation", "Document flow"], href: ONBOARDING_URL },
+  { icon: Headset, number: "03", title: "Customer Support Automations", desc: "Organise customer conversations, support tickets and repeatable responses in one clearer support workflow.", tags: ["Ticket management", "Shared inbox", "AI assistance"], href: SUPPORT_URL },
+  { icon: BarChart3, number: "04", title: "Business Reporting", desc: "Bring business data together and turn scattered numbers into clear reports, KPIs and useful summaries.", tags: ["Data consolidation", "KPI dashboards", "Scheduled reports"], href: "#contact" }
 ];
 
 const steps = [
@@ -147,14 +144,14 @@ export default function Home() {
             <motion.div className="floating-note note-bottom" animate={{ y: [0, 7, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}><span className="note-symbol note-green"><ShieldCheck size={16}/></span><span><b>Built with care</b><small>Tested before handover</small></span></motion.div>
           </motion.div>
         </div>
-        <div className="hero-bottom"><span>WE HELP YOU AUTOMATE</span><div><span>LEAD MANAGEMENT</span><i/> <span>CLIENT OPERATIONS</span><i/> <span>REPORTING</span><i/> <span>TEAM WORKFLOWS</span></div></div>
+        <div className="hero-bottom"><span>WE HELP YOU AUTOMATE</span><div><span>LEAD MANAGEMENT</span><i/> <span>CLIENT ONBOARDING</span><i/> <span>CUSTOMER SUPPORT</span><i/> <span>BUSINESS REPORTING</span></div></div>
       </section>
 
       <section className="trust-strip"><div className="section-shell trust-inner"><span>GOOD AUTOMATION SHOULD FEEL SIMPLE.</span><p>Designed for agencies, consultants, service businesses and lean teams.</p></div></section>
 
       <section className="section-shell section-pad" id="services">
-        <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first customer enquiry to the final invoice reminder, we help remove repetitive steps from the way your business runs.</p></div></Reveal>
-        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); if (i === 0) { window.location.href = LEADFLOW_URL; } else if (i === 1) { window.location.href = ONBOARDING_URL; } else if (i === 6) { window.location.href = SUPPORT_URL; } }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
+        <Reveal><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT WE AUTOMATE</div><h2>Make the everyday<br/><span className="muted-gradient">work work for you.</span></h2></div><p className="section-intro">From the first enquiry to customer support and business insights, we build practical systems around the four areas that matter.</p></div></Reveal>
+        <div className="services-grid">{services.map((s, i) => { const Icon = s.icon; return <Reveal key={s.number} delay={i * .06}><button className={`service-card ${activeService === i ? "service-active" : ""}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => { setActiveService(i); window.location.href = s.href; }}><div className="service-top"><span className="service-icon"><Icon size={21}/></span><span className="service-number">{s.number}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><div className="service-arrow"><ArrowUpRight size={17}/></div></button></Reveal> })}</div>
         <div className="services-foot"><span><Sparkles size={15}/> Have a different process in mind?</span><a href="#contact">Tell us what you want to improve <ArrowRight size={15}/></a></div>
       </section>
 
